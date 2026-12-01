@@ -35,6 +35,44 @@ To be completed.
 
 ### 4.1 LiteLLM
 
+LiteLLM is an open-source AI gateway and Python SDK
+that provides a unified interface for accessing multiple
+LLM providers.
+
+Its gateway uses an OpenAI-compatible API and supports
+provider routing, load balancing, retries and fallbacks.
+
+It supports Redis, Valkey, Qdrant, local and disk caching.
+Semantic caching is available through supported vector
+search integrations.
+
+For usage governance, LiteLLM provides team budgets,
+user budgets, RPM limits and TPM limits. Team and user
+budget enforcement requires PostgreSQL.
+
+It integrates with Prometheus, OpenTelemetry, Langfuse
+and Datadog for observability.
+
+Deployment options include Docker, Kubernetes/Helm and
+Terraform-supported workflows.
+
+**Advantages:**
+- Open-source and self-hostable.
+- Broad LLM provider support.
+- Flexible routing and fallback.
+- Team-level usage controls.
+- Multiple caching options.
+
+**Limitations:**
+- Requires infrastructure management when self-hosted.
+- PostgreSQL is required for team budget enforcement.
+- Redis may be needed for distributed rate-limit coordination.
+- Semantic caching requires careful configuration.
+
+**Preliminary assessment:**
+LiteLLM is suitable for teams that value infrastructure
+control, flexible provider routing and customisation.
+
 ### 4.2 Portkey
 
 ### 4.3 Kong AI Gateway
