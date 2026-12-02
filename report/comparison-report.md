@@ -131,6 +131,52 @@ Portkey is a potential fit for small teams evaluating a hosted gateway, medium-s
 
 ### 4.3 Kong AI Gateway
 
+Kong AI Gateway extends Kong's API gateway platform to AI and LLM workloads. Its current 2.x architecture introduces AI Model Providers, AI Models, AI Consumers, and AI Consumer Groups. This entity-based approach is important when configuring current versions because it differs from the older plugin-centric model.
+
+**Provider integration:** Kong supports multiple providers, including OpenAI, Azure OpenAI, Amazon Bedrock, Anthropic, Google Gemini, Cohere, Mistral, DeepSeek, and self-hosted models. This allows organisations to manage access to different model providers through a central gateway.
+
+**Routing and reliability:** Kong supports several routing strategies, including round-robin, weighted routing, consistent hashing, least connections, lowest latency, lowest usage, semantic routing, and priority routing. It also provides retries, configurable timeouts, cross-provider fallback, and circuit-breaker behaviour. These features help applications continue operating when a provider or model becomes unavailable.
+
+**Caching:** Kong supports exact-match and semantic caching. Its AI Semantic Cache can use Redis vector search or PostgreSQL with pgvector to identify semantically similar requests. Semantic caching requires additional embedding and storage infrastructure. Cache scope must also be configured carefully: a globally shared semantic cache can potentially return one user's cached response to another user. AI Consumer or AI Consumer Group scoping can help isolate cached responses.
+
+**Budget management and rate limiting:** Kong has two distinct mechanisms that should not be confused:
+
+- AI Rate Limiting Advanced can enforce limits based on total tokens, prompt tokens, completion tokens, and calculated request cost. It can reject subsequent requests with HTTP 429 when configured limits are reached.
+- AI Cost Management provides spend tracking, cost attribution, budgets, dashboards, and notifications. Its documented budgets are observational and do not independently block requests after a spending threshold is exceeded.
+
+Token and cost enforcement also has a timing limitation: actual usage is generally determined after the upstream model responds. A request that crosses a limit may therefore complete, and concurrent requests may cause temporary overshoot. AI Cost Management is a Konnect capability rather than an on-premises feature.
+
+**Observability:** Kong provides AI-specific logging and analytics, including model and provider information, token usage, latency, errors, cache activity, and request costs. OpenTelemetry support allows metrics, traces, and logs to be exported to compatible monitoring systems. Available dashboards and retention depend on the deployment and service offering.
+
+**Security and governance:** AI Consumers and Consumer Groups support centralised authentication, access control, and shared policies. Additional capabilities include model restrictions, prompt validation, PII detection and sanitisation, content-safety controls, and audit logging. Availability of some advanced policies depends on licensing and deployment configuration.
+
+**Deployment:** Kong supports Konnect-managed control planes with customer-hosted data planes, self-managed Kong Gateway deployments, Docker-based installations, Kubernetes deployments, and dedicated cloud gateway options. This flexibility is useful for organisations with specific infrastructure requirements, but self-managed deployments introduce additional operational responsibilities.
+
+**Advantages:**
+- Extensive multi-provider routing and load-balancing options.
+- Cross-provider fallback and configurable reliability controls.
+- Token- and cost-based rate-limit enforcement.
+- Consumer Groups for team-level policy management.
+- Exact and semantic caching options.
+- AI observability and OpenTelemetry integration.
+- Flexible deployment models and an established API gateway foundation.
+
+**Limitations:**
+- The 2.x entity model differs from older plugin-based configurations.
+- Some advanced capabilities require specific editions or licensing.
+- Semantic caching adds infrastructure requirements and must be scoped carefully.
+- AI Cost Management budgets provide tracking and alerts rather than hard request blocking.
+- Token- and cost-based enforcement can experience threshold overshoot.
+- Self-managed deployments require operational expertise.
+- Some cost-management capabilities are limited to Konnect.
+
+**Preliminary suitability assessment:**
+- **Small teams:** Most attractive when Kong is already in use or when API gateway capabilities justify the additional operational complexity.
+- **Medium-sized teams:** A strong candidate when multi-provider routing, centralised authentication, rate limiting, and observability are important.
+- **Large enterprises:** Particularly relevant for organisations requiring enterprise API management, team-level governance, deployment flexibility, and centralised AI traffic controls.
+
+The final choice should account for licensing, infrastructure requirements, operational skills, and differences between Konnect and self-managed deployments.
+
 ### 4.4 Cloudflare AI Gateway
 
 ## 5. Feature Comparison Matrix
