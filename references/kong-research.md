@@ -1,10 +1,10 @@
+﻿
+
+# Kong AI Gateway Research
 
 
-\# Kong AI Gateway Research
 
-
-
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -16,11 +16,11 @@ Kong's current AI Gateway 2.x architecture uses entities such as AI Model Provid
 
 
 
-\## 2. Core Features
+## 2. Core Features
 
 
 
-\### 2.1 Model and Provider Integration
+### 2.1 Model and Provider Integration
 
 
 
@@ -28,27 +28,27 @@ Kong supports integration with multiple AI providers, including:
 
 
 
-\- OpenAI
+- OpenAI
 
-\- Azure OpenAI
+- Azure OpenAI
 
-\- Amazon Bedrock
+- Amazon Bedrock
 
-\- Anthropic
+- Anthropic
 
-\- Google Gemini and Vertex AI
+- Google Gemini and Vertex AI
 
-\- Cohere
+- Cohere
 
-\- Mistral
+- Mistral
 
-\- Hugging Face
+- Hugging Face
 
-\- DeepSeek
+- DeepSeek
 
-\- Ollama
+- Ollama
 
-\- vLLM and other self-hosted models
+- vLLM and other self-hosted models
 
 
 
@@ -56,7 +56,7 @@ The gateway provides a standardised interface for proxying requests to supported
 
 
 
-\### 2.2 Routing and Reliability
+### 2.2 Routing and Reliability
 
 
 
@@ -64,19 +64,19 @@ Kong supports several model-routing and load-balancing strategies:
 
 
 
-\- \*\*Round-robin:\*\* Distributes requests across targets using configured weights.
+- **Round-robin:** Distributes requests across targets using configured weights.
 
-\- \*\*Consistent hashing:\*\* Routes requests with matching header values to the same target.
+- **Consistent hashing:** Routes requests with matching header values to the same target.
 
-\- \*\*Least connections:\*\* Selects targets with fewer active connections.
+- **Least connections:** Selects targets with fewer active connections.
 
-\- \*\*Lowest latency:\*\* Routes towards models with the lowest observed response latency.
+- **Lowest latency:** Routes towards models with the lowest observed response latency.
 
-\- \*\*Lowest usage:\*\* Selects targets based on token consumption or cost.
+- **Lowest usage:** Selects targets based on token consumption or cost.
 
-\- \*\*Semantic routing:\*\* Selects models based on similarity between prompts and model descriptions.
+- **Semantic routing:** Selects models based on similarity between prompts and model descriptions.
 
-\- \*\*Priority routing:\*\* Uses preferred target groups first and falls back to lower-priority groups when necessary.
+- **Priority routing:** Uses preferred target groups first and falls back to lower-priority groups when necessary.
 
 
 
@@ -84,15 +84,15 @@ Reliability capabilities include:
 
 
 
-\- Configurable retries.
+- Configurable retries.
 
-\- Connection, read, and write timeouts.
+- Connection, read, and write timeouts.
 
-\- Cross-provider fallback.
+- Cross-provider fallback.
 
-\- Configurable failover criteria.
+- Configurable failover criteria.
 
-\- Circuit-breaker behaviour for unhealthy targets.
+- Circuit-breaker behaviour for unhealthy targets.
 
 
 
@@ -100,7 +100,7 @@ Fallback criteria can include errors and timeouts, with additional HTTP error co
 
 
 
-\### 2.3 Caching
+### 2.3 Caching
 
 
 
@@ -108,9 +108,9 @@ Kong documents exact and semantic caching capabilities.
 
 
 
-\- \*\*Exact caching:\*\* Reuses stored responses for matching requests.
+- **Exact caching:** Reuses stored responses for matching requests.
 
-\- \*\*Semantic caching:\*\* Uses embeddings and vector similarity to identify requests with similar meanings.
+- **Semantic caching:** Uses embeddings and vector similarity to identify requests with similar meanings.
 
 
 
@@ -130,7 +130,7 @@ Some older plugin-based semantic caching functionality requires an AI Gateway En
 
 
 
-\### 2.4 Budgets and Rate Limiting
+### 2.4 Budgets and Rate Limiting
 
 
 
@@ -138,7 +138,7 @@ Kong provides two distinct cost-management mechanisms.
 
 
 
-\*\*A. AI Rate Limiting Advanced\*\*
+**A. AI Rate Limiting Advanced**
 
 
 
@@ -146,13 +146,13 @@ This policy can enforce limits based on:
 
 
 
-\- Total tokens.
+- Total tokens.
 
-\- Prompt tokens.
+- Prompt tokens.
 
-\- Completion tokens.
+- Completion tokens.
 
-\- Calculated request cost.
+- Calculated request cost.
 
 
 
@@ -172,7 +172,7 @@ An important limitation is that actual model usage and cost are generally known 
 
 
 
-\*\*B. AI Cost Management budgets\*\*
+**B. AI Cost Management budgets**
 
 
 
@@ -180,17 +180,17 @@ AI Cost Management provides:
 
 
 
-\- Organisation-wide spend tracking.
+- Organisation-wide spend tracking.
 
-\- Team and user cost attribution.
+- Team and user cost attribution.
 
-\- Pooled and individual budgets.
+- Pooled and individual budgets.
 
-\- Configurable spending windows.
+- Configurable spending windows.
 
-\- Budget thresholds and notifications.
+- Budget thresholds and notifications.
 
-\- Cost dashboards and usage exports.
+- Cost dashboards and usage exports.
 
 
 
@@ -206,7 +206,7 @@ AI Cost Management is a Konnect capability and its current budget documentation 
 
 
 
-\### 2.5 Observability
+### 2.5 Observability
 
 
 
@@ -214,21 +214,21 @@ Kong provides AI-specific observability features, including:
 
 
 
-\- Request and response logs.
+- Request and response logs.
 
-\- Model and provider information.
+- Model and provider information.
 
-\- Input and output token usage.
+- Input and output token usage.
 
-\- Request latency and errors.
+- Request latency and errors.
 
-\- Cache hit and miss information.
+- Cache hit and miss information.
 
-\- Request cost tracking.
+- Request cost tracking.
 
-\- AI traffic dashboards.
+- AI traffic dashboards.
 
-\- Custom analytics and filtering.
+- Custom analytics and filtering.
 
 
 
@@ -240,7 +240,7 @@ The Konnect observability interface provides dashboards, an explorer, and search
 
 
 
-\### 2.6 Security and Access Control
+### 2.6 Security and Access Control
 
 
 
@@ -248,21 +248,21 @@ Kong's AI governance features include:
 
 
 
-\- AI Consumer authentication and access management.
+- AI Consumer authentication and access management.
 
-\- Model access restrictions.
+- Model access restrictions.
 
-\- Consumer Group-based policies.
+- Consumer Group-based policies.
 
-\- Prompt validation and prompt guards.
+- Prompt validation and prompt guards.
 
-\- Personally identifiable information (PII) detection and sanitisation.
+- Personally identifiable information (PII) detection and sanitisation.
 
-\- Content safety and filtering.
+- Content safety and filtering.
 
-\- Audit logging.
+- Audit logging.
 
-\- Usage and cost attribution.
+- Usage and cost attribution.
 
 
 
@@ -274,7 +274,7 @@ Some advanced governance and security policies depend on licensing and deploymen
 
 
 
-\### 2.7 Deployment Options
+### 2.7 Deployment Options
 
 
 
@@ -282,15 +282,15 @@ Kong documents several deployment approaches:
 
 
 
-\- Konnect-managed control plane with data planes running in customer environments.
+- Konnect-managed control plane with data planes running in customer environments.
 
-\- Self-managed deployment using Kong Gateway.
+- Self-managed deployment using Kong Gateway.
 
-\- Docker-based on-premises installation.
+- Docker-based on-premises installation.
 
-\- Kubernetes deployment using Kong Operator.
+- Kubernetes deployment using Kong Operator.
 
-\- Dedicated Cloud Gateway options.
+- Dedicated Cloud Gateway options.
 
 
 
@@ -302,59 +302,59 @@ Some Konnect services, including the documented AI Cost Management budgets, are 
 
 
 
-\## 3. Strengths
+## 3. Strengths
 
 
 
-1\. Extensive routing and load-balancing strategies.
+1. Extensive routing and load-balancing strategies.
 
-2\. Cross-provider fallback and configurable reliability controls.
+2. Cross-provider fallback and configurable reliability controls.
 
-3\. AI-specific token and cost-based rate limiting.
+3. AI-specific token and cost-based rate limiting.
 
-4\. Consumer Groups for centralised team-level policies.
+4. Consumer Groups for centralised team-level policies.
 
-5\. Semantic caching and vector database integration.
+5. Semantic caching and vector database integration.
 
-6\. Detailed AI observability and OpenTelemetry support.
+6. Detailed AI observability and OpenTelemetry support.
 
-7\. Strong API gateway and enterprise governance foundations.
+7. Strong API gateway and enterprise governance foundations.
 
-8\. Multiple deployment models, including self-managed infrastructure.
-
-
-
-\## 4. Limitations and Trade-offs
+8. Multiple deployment models, including self-managed infrastructure.
 
 
 
-1\. The newer AI Gateway 2.x entity model differs from the older plugin-based architecture, requiring careful version-aware configuration.
-
-2\. Some advanced capabilities require enterprise licensing.
-
-3\. Semantic caching introduces vector database and embedding infrastructure requirements.
-
-4\. Poorly scoped semantic caching can create cross-user data exposure risks.
-
-5\. AI Cost Management budgets provide alerts rather than hard request blocking.
-
-6\. Token- and cost-based enforcement can allow threshold overshoot because usage is measured after the model responds.
-
-7\. Self-managed deployments require infrastructure operations, monitoring, scaling, and maintenance.
-
-8\. Some cost-management features are limited to Konnect rather than on-premises installations.
+## 4. Limitations and Trade-offs
 
 
 
-\## 5. Preliminary Suitability Assessment
+1. The newer AI Gateway 2.x entity model differs from the older plugin-based architecture, requiring careful version-aware configuration.
+
+2. Some advanced capabilities require enterprise licensing.
+
+3. Semantic caching introduces vector database and embedding infrastructure requirements.
+
+4. Poorly scoped semantic caching can create cross-user data exposure risks.
+
+5. AI Cost Management budgets provide alerts rather than hard request blocking.
+
+6. Token- and cost-based enforcement can allow threshold overshoot because usage is measured after the model responds.
+
+7. Self-managed deployments require infrastructure operations, monitoring, scaling, and maintenance.
+
+8. Some cost-management features are limited to Konnect rather than on-premises installations.
 
 
 
-\- \*\*Small teams:\*\* Kong may be more operationally involved than a lightweight hosted gateway. It is attractive when the team already uses Kong or needs its API gateway foundation.
+## 5. Preliminary Suitability Assessment
 
-\- \*\*Medium teams:\*\* Kong is a strong option for teams that need multi-provider routing, centralised authentication, rate limiting, observability, and structured governance.
 
-\- \*\*Large enterprises:\*\* Kong is particularly relevant for organisations requiring enterprise API management, team-level policy controls, multiple deployment models, and centralised AI governance.
+
+- **Small teams:** Kong may be more operationally involved than a lightweight hosted gateway. It is attractive when the team already uses Kong or needs its API gateway foundation.
+
+- **Medium teams:** Kong is a strong option for teams that need multi-provider routing, centralised authentication, rate limiting, observability, and structured governance.
+
+- **Large enterprises:** Kong is particularly relevant for organisations requiring enterprise API management, team-level policy controls, multiple deployment models, and centralised AI governance.
 
 
 
@@ -362,35 +362,36 @@ These are preliminary assessments. Final recommendations should consider licensi
 
 
 
-\## 6. Sources
+## 6. Sources
 
 
 
-1\. Kong AI Gateway documentation: https://developer.konghq.com/ai-gateway/
+1. Kong AI Gateway documentation: https://developer.konghq.com/ai-gateway/
 
-2\. AI Gateway architecture: https://developer.konghq.com/ai-gateway/architecture/
+2. AI Gateway architecture: https://developer.konghq.com/ai-gateway/architecture/
 
-3\. Load balancing: https://developer.konghq.com/ai-gateway/load-balancing/
+3. Load balancing: https://developer.konghq.com/ai-gateway/load-balancing/
 
-4\. AI Models: https://developer.konghq.com/ai-gateway/entities/ai-model/
+4. AI Models: https://developer.konghq.com/ai-gateway/entities/ai-model/
 
-5\. AI Consumer Groups: https://developer.konghq.com/ai-gateway/entities/ai-consumer-group/
+5. AI Consumer Groups: https://developer.konghq.com/ai-gateway/entities/ai-consumer-group/
 
-6\. AI Rate Limiting Advanced: https://developer.konghq.com/ai-gateway/policies/ai-rate-limiting-advanced/
+6. AI Rate Limiting Advanced: https://developer.konghq.com/ai-gateway/policies/ai-rate-limiting-advanced/
 
-7\. AI Cost Management: https://developer.konghq.com/ai-cost-management/
+7. AI Cost Management: https://developer.konghq.com/ai-cost-management/
 
-8\. Budgets in AI Cost Management: https://developer.konghq.com/ai-cost-management/budgets/
+8. Budgets in AI Cost Management: https://developer.konghq.com/ai-cost-management/budgets/
 
-9\. Model cost management: https://developer.konghq.com/ai-gateway/model-cost-management/
+9. Model cost management: https://developer.konghq.com/ai-gateway/model-cost-management/
 
-10\. AI Semantic Cache: https://developer.konghq.com/ai-gateway/policies/ai-semantic-cache/
+10. AI Semantic Cache: https://developer.konghq.com/ai-gateway/policies/ai-semantic-cache/
 
-11\. AI Management observability: https://developer.konghq.com/ai-management/observability/
+11. AI Management observability: https://developer.konghq.com/ai-management/observability/
 
-12\. AI Data Governance: https://developer.konghq.com/ai-gateway/ai-data-gov/
+12. AI Data Governance: https://developer.konghq.com/ai-gateway/ai-data-gov/
 
-13\. AI Gateway deployment documentation: https://developer.konghq.com/index/ai-gateway/
+13. AI Gateway deployment documentation: https://developer.konghq.com/index/ai-gateway/
+
 
 
 
