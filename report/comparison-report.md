@@ -81,15 +81,31 @@ control, flexible provider routing and customisation.
 
 ## 5. Feature Comparison Matrix
 
-| Feature | LiteLLM | Portkey | Kong | Cloudflare |
+The following matrix compares the platforms based on their documented capabilities and deployment models. Feature availability may vary by product version, configuration and subscription plan.
+
+| Feature | LiteLLM | Portkey | Kong AI Gateway | Cloudflare AI Gateway |
 |---|---|---|---|---|
-| Routing | To research | To research | To research | To research |
-| Fallback | To research | To research | To research | To research |
-| Caching | To research | To research | To research | To research |
-| Budgets | To research | To research | To research | To research |
-| Rate limits | To research | To research | To research | To research |
-| Observability | To research | To research | To research | To research |
-| Self-hosting | To research | To research | To research | To research |
+| **Provider integration** | Broad provider support through a unified OpenAI-compatible interface. | Unified API supporting multiple LLM providers. | Supports major hosted providers and self-hosted models through its AI Gateway integrations. | Supports Workers AI and multiple external model providers. |
+| **Routing and load balancing** | Model routing, load balancing and deployment selection. | Configurable routing, conditional routing and load balancing. | Advanced routing, including weighted, latency-based, usage-based and semantic strategies. | Model aliases, default-order routing, Smart Routing and dynamic routing. |
+| **Retries and fallbacks** | Configurable retries, cooldowns and fallback deployments. | Configurable retries, timeouts and fallback strategies. | Retries, timeouts, provider failover and configurable failure criteria. | Configurable retries, backoff and fallback paths in dynamic routing. |
+| **Exact-match caching** | Supported through configured cache backends. | Supported. | Supported through AI Gateway caching features. | Supported; response caching is disabled by default. |
+| **Semantic caching** | Supported through vector-search integrations such as Qdrant. | Supported, subject to configuration and plan availability. | Supported through semantic caching integrations; availability depends on edition and configuration. | Not provided by its documented standard response-cache feature. |
+| **Budget enforcement** | Global, team and user budgets; team/user enforcement requires PostgreSQL. | Virtual-key and usage policies provide cost controls; verify the specific enforcement capability and plan. | AI Rate Limiting Advanced can enforce token- and cost-based limits. AI Cost Management budgets are for tracking and alerts, not request blocking. | Spend limits can block subsequent requests when supported budget thresholds are reached. |
+| **Cost tracking and alerts** | Usage and cost tracking with configurable budget controls. | Usage and cost analytics, with policy-based controls. | Cost dashboards and AI Cost Management budgets for monitoring and alerts. | Cost analytics and configurable spend limits. |
+| **Rate limiting** | RPM, TPM and concurrency controls; Redis can coordinate distributed deployments. | Configurable request and usage limits. | Advanced rate-limiting policies, including token and cost-related limits. | Request-volume rate limiting with configurable windows. |
+| **Observability** | Integrations including Prometheus, OpenTelemetry, Langfuse and Datadog. | Request logs, traces, latency, usage and cost analytics; OpenTelemetry support. | Logs, metrics, AI dashboards and OpenTelemetry integrations. | Request logs, analytics, latency, token usage, cost and cache information. |
+| **Security and access control** | Virtual keys, teams, model access controls and guardrails. | API-key management, access controls, guardrails and data-protection features. | AI Consumers, Consumer Groups, access policies, prompt protection and PII controls. | Gateway authentication, API-key handling, DLP and guardrails. |
+| **Deployment model** | Self-hosted, including Docker and Kubernetes, or managed options. | Hosted and self-hosted deployment options. | Konnect-managed control plane with customer-hosted data planes, or self-managed deployment. | Cloudflare-managed service integrated with its edge platform. |
+| **Operational complexity** | Medium to high when self-hosted; infrastructure and supporting services require management. | Depends on whether hosted or self-hosted; self-hosting adds operational responsibility. | Medium to high, particularly for self-managed deployments and advanced configurations. | Generally lower gateway infrastructure burden because Cloudflare operates the service. |
+
+### 5.1 Important Comparison Notes
+
+- **Caching:** Exact-match caching reuses responses for matching requests. Semantic caching attempts to reuse responses for meaningfully similar requests. These approaches have different accuracy and configuration considerations.
+- **Budget enforcement:** Cost dashboards and budget alerts should not be treated as equivalent to hard request enforcement. Kong's AI Cost Management budgets provide monitoring and alerts, while its AI Rate Limiting Advanced policy provides enforcement.
+- **LiteLLM dependencies:** PostgreSQL is required for team and user budget enforcement. Redis may be needed for shared rate-limit coordination across distributed deployments.
+- **Cloudflare caching:** Its documented standard response caching is exact-match caching, not semantic similarity-based caching.
+- **Kong enforcement timing:** Token and cost usage may only be known after an upstream request completes. Requests that cross a threshold and concurrent requests can therefore create overshoot.
+- **Plan and version differences:** Some advanced features depend on product editions, subscription plans or gateway versions. Confirm availability before making procurement or architecture decisions.
 
 ## 6. Configuration Examples
 
