@@ -1,10 +1,10 @@
+﻿
+
+# Portkey AI Gateway Research
 
 
-\# Portkey AI Gateway Research
 
-
-
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -16,7 +16,7 @@ The gateway has an open-source implementation, alongside hosted and enterprise o
 
 
 
-\### Ownership and product direction
+### Ownership and product direction
 
 
 
@@ -28,25 +28,25 @@ For this comparison, Portkey remains the subject because it is one of the four g
 
 
 
-\## 2. Core Features
+## 2. Core Features
 
 
 
-\### 2.1 Model and Provider Integration
+### 2.1 Model and Provider Integration
 
 
 
-\- Provides a unified gateway interface for multiple LLM providers.
+- Provides a unified gateway interface for multiple LLM providers.
 
-\- Supports hosted and self-hosted model deployments.
+- Supports hosted and self-hosted model deployments.
 
-\- Abstracts differences between provider APIs.
+- Abstracts differences between provider APIs.
 
-\- Current product materials advertise support for more than 1,600 models and 50+ providers.
+- Current product materials advertise support for more than 1,600 models and 50+ providers.
 
 
 
-\### 2.2 Routing and Reliability
+### 2.2 Routing and Reliability
 
 
 
@@ -54,17 +54,17 @@ Portkey provides several mechanisms for improving request reliability:
 
 
 
-\- \*\*Fallbacks:\*\* Redirect requests to alternative models or providers when configured failures occur.
+- **Fallbacks:** Redirect requests to alternative models or providers when configured failures occur.
 
-\- \*\*Automatic retries:\*\* Retry failed requests, with configurable retry behaviour and exponential backoff.
+- **Automatic retries:** Retry failed requests, with configurable retry behaviour and exponential backoff.
 
-\- \*\*Load balancing:\*\* Distribute requests across model deployments or provider credentials.
+- **Load balancing:** Distribute requests across model deployments or provider credentials.
 
-\- \*\*Conditional routing:\*\* Select a model or provider based on configured request conditions.
+- **Conditional routing:** Select a model or provider based on configured request conditions.
 
-\- \*\*Request timeouts:\*\* Terminate requests that exceed configured time limits.
+- **Request timeouts:** Terminate requests that exceed configured time limits.
 
-\- \*\*Canary testing:\*\* Introduce new models or configurations to a limited portion of traffic before wider adoption.
+- **Canary testing:** Introduce new models or configurations to a limited portion of traffic before wider adoption.
 
 
 
@@ -72,7 +72,7 @@ These features reduce the need to implement provider-specific failure-handling l
 
 
 
-\### 2.3 Caching
+### 2.3 Caching
 
 
 
@@ -80,9 +80,9 @@ Portkey supports two relevant caching approaches:
 
 
 
-\- \*\*Simple caching:\*\* Reuses responses for matching requests.
+- **Simple caching:** Reuses responses for matching requests.
 
-\- \*\*Semantic caching:\*\* Uses semantic similarity to identify requests with similar meanings, potentially reusing responses even when the wording differs.
+- **Semantic caching:** Uses semantic similarity to identify requests with similar meanings, potentially reusing responses even when the wording differs.
 
 
 
@@ -98,7 +98,7 @@ Cache availability and configuration options can vary by deployment and product 
 
 
 
-\### 2.4 Budgets and Rate Limits
+### 2.4 Budgets and Rate Limits
 
 
 
@@ -106,23 +106,23 @@ Portkey provides usage and cost-management capabilities, including:
 
 
 
-\- Virtual-key budget limits.
+- Virtual-key budget limits.
 
-\- Usage tracking and cost attribution.
+- Usage tracking and cost attribution.
 
-\- Request-, token-, and cost-level usage policies described in Gateway 2.0 materials.
+- Request-, token-, and cost-level usage policies described in Gateway 2.0 materials.
 
-\- Rate-limit handling through retries, load balancing, and alternative-provider fallbacks.
+- Rate-limit handling through retries, load balancing, and alternative-provider fallbacks.
 
-\- Usage visibility through logs and analytics.
-
-
-
-\*\*Important distinction:\*\* A usage dashboard or alert is not equivalent to a hard request-blocking budget. The enforcement mechanism and availability must be checked for the selected gateway version and plan.
+- Usage visibility through logs and analytics.
 
 
 
-\### 2.5 Observability
+**Important distinction:** A usage dashboard or alert is not equivalent to a hard request-blocking budget. The enforcement mechanism and availability must be checked for the selected gateway version and plan.
+
+
+
+### 2.5 Observability
 
 
 
@@ -130,21 +130,21 @@ Portkey provides observability features such as:
 
 
 
-\- Request and response logs.
+- Request and response logs.
 
-\- Request traces.
+- Request traces.
 
-\- Token usage and cost tracking.
+- Token usage and cost tracking.
 
-\- Latency and error monitoring.
+- Latency and error monitoring.
 
-\- Custom metadata and filtering.
+- Custom metadata and filtering.
 
-\- Feedback collection.
+- Feedback collection.
 
-\- Analytics dashboards.
+- Analytics dashboards.
 
-\- OpenTelemetry-compatible tracing capabilities described in current product materials.
+- OpenTelemetry-compatible tracing capabilities described in current product materials.
 
 
 
@@ -152,7 +152,7 @@ These capabilities help teams investigate failed requests, understand model usag
 
 
 
-\### 2.6 Security and Access Control
+### 2.6 Security and Access Control
 
 
 
@@ -160,17 +160,17 @@ Security-related capabilities include:
 
 
 
-\- Centralised API-key and credential management.
+- Centralised API-key and credential management.
 
-\- Role-based access control (RBAC).
+- Role-based access control (RBAC).
 
-\- Guardrails for input and output validation.
+- Guardrails for input and output validation.
 
-\- Personally identifiable information (PII) redaction.
+- Personally identifiable information (PII) redaction.
 
-\- Access policies and enterprise governance controls.
+- Access policies and enterprise governance controls.
 
-\- Additional enterprise security and compliance features.
+- Additional enterprise security and compliance features.
 
 
 
@@ -178,7 +178,7 @@ Advanced access-management and security capabilities may depend on the hosted or
 
 
 
-\### 2.7 Deployment Options
+### 2.7 Deployment Options
 
 
 
@@ -186,11 +186,11 @@ Portkey provides:
 
 
 
-\- An open-source gateway that can be self-hosted.
+- An open-source gateway that can be self-hosted.
 
-\- Hosted gateway options.
+- Hosted gateway options.
 
-\- Enterprise deployment and custom infrastructure options.
+- Enterprise deployment and custom infrastructure options.
 
 
 
@@ -198,53 +198,53 @@ Self-hosting provides more control over infrastructure and deployment, but trans
 
 
 
-\## 3. Strengths
+## 3. Strengths
 
 
 
-1\. Broad multi-provider and model integration.
+1. Broad multi-provider and model integration.
 
-2\. Built-in fallbacks, retries, load balancing, and conditional routing.
+2. Built-in fallbacks, retries, load balancing, and conditional routing.
 
-3\. Simple and semantic caching options.
+3. Simple and semantic caching options.
 
-4\. Cost and usage visibility.
+4. Cost and usage visibility.
 
-5\. Centralised access management and guardrails.
+5. Centralised access management and guardrails.
 
-6\. Open-source self-hosting option.
+6. Open-source self-hosting option.
 
-7\. Integration with the wider Prisma AIRS enterprise security direction following the acquisition.
-
-
-
-\## 4. Limitations and Trade-offs
+7. Integration with the wider Prisma AIRS enterprise security direction following the acquisition.
 
 
 
-1\. Advanced capabilities may require paid or enterprise plans.
-
-2\. Self-hosting introduces infrastructure and maintenance responsibilities.
-
-3\. Semantic caching requires threshold testing and proper cache isolation.
-
-4\. Budget visibility must be distinguished from hard budget enforcement.
-
-5\. Hosted-plan log retention and recording limits may affect monitoring and audit requirements.
-
-6\. The acquisition and integration into Prisma AIRS may affect future product branding, packaging, licensing, and procurement decisions.
+## 4. Limitations and Trade-offs
 
 
 
-\## 5. Preliminary Suitability Assessment
+1. Advanced capabilities may require paid or enterprise plans.
+
+2. Self-hosting introduces infrastructure and maintenance responsibilities.
+
+3. Semantic caching requires threshold testing and proper cache isolation.
+
+4. Budget visibility must be distinguished from hard budget enforcement.
+
+5. Hosted-plan log retention and recording limits may affect monitoring and audit requirements.
+
+6. The acquisition and integration into Prisma AIRS may affect future product branding, packaging, licensing, and procurement decisions.
 
 
 
-\- \*\*Small teams:\*\* The hosted free tier can support prototyping and evaluation. The free plan has documented log limits and is explicitly not intended for production workloads.
+## 5. Preliminary Suitability Assessment
 
-\- \*\*Medium teams:\*\* Portkey may suit teams needing multi-provider routing, observability, caching, and centralised management without building those capabilities independently.
 
-\- \*\*Large enterprises:\*\* The enterprise offering and Prisma AIRS direction may be attractive where governance, security, private deployments, and broader enterprise controls are priorities.
+
+- **Small teams:** The hosted free tier can support prototyping and evaluation. The free plan has documented log limits and is explicitly not intended for production workloads.
+
+- **Medium teams:** Portkey may suit teams needing multi-provider routing, observability, caching, and centralised management without building those capabilities independently.
+
+- **Large enterprises:** The enterprise offering and Prisma AIRS direction may be attractive where governance, security, private deployments, and broader enterprise controls are priorities.
 
 
 
@@ -252,25 +252,26 @@ These are preliminary assessments, not final recommendations. They should be com
 
 
 
-\## 6. Sources
+## 6. Sources
 
 
 
-1\. Portkey Gateway GitHub repository: https://github.com/Portkey-AI/gateway
+1. Portkey Gateway GitHub repository: https://github.com/Portkey-AI/gateway
 
-2\. Portkey AI Gateway features: https://portkey.ai/features/ai-gateway
+2. Portkey AI Gateway features: https://portkey.ai/features/ai-gateway
 
-3\. Portkey pricing: https://portkey.ai/pricing
+3. Portkey pricing: https://portkey.ai/pricing
 
-4\. Portkey Gateway 2.0 announcement: https://portkey.ai/blog/gateway-2-0/
+4. Portkey Gateway 2.0 announcement: https://portkey.ai/blog/gateway-2-0/
 
-5\. Portkey caching guidance: https://portkey.ai/blog/implementing-frugalgpt-smarter-llm-usage-for-lower-costs/
+5. Portkey caching guidance: https://portkey.ai/blog/implementing-frugalgpt-smarter-llm-usage-for-lower-costs/
 
-6\. Portkey semantic caching thresholds: https://portkey.ai/blog/semantic-caching-thresholds/
+6. Portkey semantic caching thresholds: https://portkey.ai/blog/semantic-caching-thresholds/
 
-7\. Palo Alto Networks acquisition announcement: https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents
+7. Palo Alto Networks acquisition announcement: https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents
 
-8\. Prisma AIRS AI Gateway overview: https://docs.paloaltonetworks.com/prisma-airs/ai-gateway/ai-gateway-overview
+8. Prisma AIRS AI Gateway overview: https://docs.paloaltonetworks.com/prisma-airs/ai-gateway/ai-gateway-overview
+
 
 
 
