@@ -75,6 +75,60 @@ control, flexible provider routing and customisation.
 
 ### 4.2 Portkey
 
+Portkey is an AI Gateway that provides a unified interface for applications accessing multiple large language model providers. It centralises model integration, request routing, reliability controls, caching, observability and usage governance.
+
+Its product materials advertise integrations with more than 1,600 models and 50+ providers, including hosted and self-hosted deployments.
+
+**Routing and reliability:**
+
+Portkey supports configurable provider and model routing, load balancing, conditional routing, retries, timeouts and fallback strategies. It also supports canary testing, allowing teams to introduce new models or configurations to a limited portion of traffic before wider adoption.
+
+**Caching:**
+
+Portkey supports both exact-match caching and semantic caching. Exact caching reuses responses for matching requests, while semantic caching can reuse responses for requests with similar meanings.
+
+Semantic caching requires careful similarity-threshold configuration. Cache isolation using appropriate user, organisation or session metadata is also important to prevent responses from being reused across inappropriate security boundaries.
+
+**Usage governance and rate limiting:**
+
+Portkey provides virtual-key budgets, usage tracking, cost attribution and request-, token- and cost-related policies described in its Gateway 2.0 materials.
+
+However, usage visibility and alerts should not automatically be interpreted as hard request-blocking budget enforcement. The exact enforcement behaviour should be verified against the selected product version and subscription plan.
+
+**Observability:**
+
+Portkey provides request and response logs, traces, token usage, cost tracking, latency and error monitoring. Custom metadata, filtering, analytics dashboards, feedback collection and OpenTelemetry-compatible tracing help teams investigate failures and understand model usage.
+
+**Security and deployment:**
+
+Security capabilities include centralised credential management, role-based access control, guardrails, PII redaction and enterprise governance controls. Some advanced capabilities depend on the hosted or enterprise offering.
+
+Portkey provides an open-source gateway for self-hosting, as well as hosted and enterprise deployment options. Self-hosting offers infrastructure control but makes the organisation responsible for availability, scaling, updates, monitoring and security operations.
+
+**Advantages:**
+- Broad multi-provider and model integration.
+- Built-in routing, retries, fallbacks and load balancing.
+- Exact-match and semantic caching options.
+- Centralised usage, cost and request observability.
+- API-key management, guardrails and enterprise access controls.
+- Open-source self-hosting option.
+
+**Limitations:**
+- Advanced features may depend on paid or enterprise plans.
+- Self-hosting introduces infrastructure and maintenance responsibilities.
+- Semantic caching requires threshold testing and appropriate cache isolation.
+- Budget visibility must be distinguished from hard request enforcement.
+- Log retention and recording limits may affect monitoring requirements.
+- Palo Alto Networks' acquisition and Prisma AIRS integration may affect future branding, packaging, licensing and procurement decisions.
+
+**Ownership and product direction:**
+
+Palo Alto Networks completed its acquisition of Portkey on May 29, 2026. Portkey technology is being integrated into the Prisma AIRS platform. This is relevant when evaluating its longer-term enterprise product direction.
+
+**Preliminary assessment:**
+
+Portkey is a potential fit for small teams evaluating a hosted gateway, medium-sized teams requiring multi-provider routing and observability, and large enterprises prioritising centralised governance and security. Its suitability depends on the required feature tier, deployment model and future product direction.
+
 ### 4.3 Kong AI Gateway
 
 ### 4.4 Cloudflare AI Gateway
