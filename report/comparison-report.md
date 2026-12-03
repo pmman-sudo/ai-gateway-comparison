@@ -252,6 +252,38 @@ The following matrix compares the platforms based on their documented capabiliti
 
 ### 6.1 Provider Fallback Chain
 
+
+LiteLLM can provide automatic provider failover through its routing configuration. In this example, an application sends requests to the `reliable-chat` model group. LiteLLM first attempts the OpenAI deployment and uses the Anthropic deployment as a fallback when the primary group cannot successfully serve the request.
+
+The configuration is stored in `configs/litellm-fallback.yaml`.
+
+**Request flow:**
+
+1. The application sends a request using the `reliable-chat` model name.
+2. LiteLLM attempts the OpenAI `gpt-4o-mini` deployment.
+3. LiteLLM allows one retry within the primary model group.
+4. If the primary group still fails, LiteLLM attempts `reliable-chat-fallback`, which uses Anthropic's Claude model.
+5. If the fallback also fails, the request returns an error to the application.
+
+**Important configuration settings:**
+
+- `model_list` defines the provider deployments and their model-group names.
+- `fallbacks` maps the primary model group to its alternative.
+- `num_retries: 1` allows one retry within the primary model group before fallback.
+- `retry_after: 1` establishes a minimum delay for backoff retries.
+- `general_settings.master_key` protects access to the LiteLLM proxy.
+
+API credentials are referenced through environment variables rather than stored directly in the configuration file. The proxy must have the corresponding environment variables configured before startup.
+
+**Limitations and considerations:**
+
+- Provider fallback does not guarantee uninterrupted service. Both providers must be operational and accessible.
+- The fallback model may produce different responses or have different pricing and capabilities.
+- Retry attempts and fallback requests can increase latency and cost.
+- The example requires valid provider credentials and model availability.
+- The YAML file passed a syntax validation check using PyYAML. Runtime compatibility and provider connectivity require separate testing.
+
+
 ### 6.2 Per-Team Budgets and Rate Limits
 
 ### 6.3 Additional Routing or Observability Example
