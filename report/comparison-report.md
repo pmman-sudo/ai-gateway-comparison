@@ -179,6 +179,47 @@ The final choice should account for licensing, infrastructure requirements, oper
 
 ### 4.4 Cloudflare AI Gateway
 
+Cloudflare AI Gateway is a managed gateway service that provides a centralised interface for routing, monitoring, and managing requests to AI models. It integrates with Cloudflare's AI infrastructure and external providers, including OpenAI, Anthropic, and Google. Its managed-service approach reduces the need to operate a separate gateway infrastructure.
+
+**Provider integration:** Cloudflare supports connections to multiple model providers, including Cloudflare Workers AI and external AI services. It provides a unified interface for making requests and managing provider credentials. Its BYOK (Bring Your Own Key) and Unified Billing options support different approaches to provider authentication and payment.
+
+**Routing and reliability:** Cloudflare provides model aliases and routing options that allow applications to use configured models without directly depending on individual provider endpoints. Default-order routing and Smart Routing/Auto Router capabilities can help direct requests between available models or providers. Dynamic routing and retry policies improve resilience when an upstream provider experiences errors. The documented retry mechanism supports up to five attempts with backoff.
+
+**Caching:** Cloudflare supports exact-match response caching. Matching requests can reuse previously stored responses, reducing repeated model calls, latency, and provider costs. Cache behaviour can be configured using TTLs, custom cache keys, and per-request controls. Response headers provide information about cache behaviour. However, caching is disabled by default, and the documented response cache is exact-match rather than semantic caching. It does not provide the same built-in semantic vector-search approach as gateways with dedicated semantic cache policies.
+
+**Budget management and rate limiting:** Cloudflare provides spend limits and usage controls for supported models and billing arrangements. Configured spending limits can prevent subsequent requests when a limit is reached. Rate limiting and access controls can also be implemented through Cloudflare's wider platform capabilities. Organisations should distinguish gateway usage analytics and spending controls from independently configured rate-limiting policies.
+
+**Observability:** Cloudflare provides analytics for request volume, model usage, latency, errors, costs, and cache activity. Logs and dashboards help teams understand how applications use AI providers and identify performance or spending trends. Data availability and retention depend on the service and configuration.
+
+**Security and governance:** Cloudflare provides controls for managing provider credentials, monitoring AI traffic, and applying security policies. Its wider security platform includes data-loss prevention and other governance capabilities that can help organisations manage sensitive information in AI requests. The availability of particular controls depends on the selected Cloudflare services and configuration.
+
+**Deployment:** Cloudflare AI Gateway is primarily a managed service integrated into the Cloudflare platform. Teams do not need to operate a separate gateway control plane and infrastructure in the same way they might with a self-hosted solution. This simplifies initial adoption but creates a dependency on Cloudflare's service environment and supported integrations.
+
+**Advantages:**
+- Managed gateway with reduced infrastructure and maintenance requirements.
+- Integration with Cloudflare Workers AI and external model providers.
+- Model aliases and routing options.
+- Retry and backoff mechanisms for upstream failures.
+- Exact-match caching with configurable TTLs and cache keys.
+- Usage, cost, latency, and cache analytics.
+- Integration with Cloudflare's wider security and governance platform.
+- Spend controls for supported models and billing arrangements.
+
+**Limitations:**
+- The managed-service model offers less deployment flexibility than self-hosted gateways.
+- Documented response caching is exact-match rather than semantic.
+- Caching is disabled by default and must be configured.
+- Spend-control capabilities depend on supported models and billing arrangements.
+- Advanced governance capabilities may require additional Cloudflare services.
+- Organisations may become more dependent on Cloudflare's platform and service configuration.
+
+**Preliminary suitability assessment:**
+- **Small teams:** Attractive for teams seeking a managed gateway with minimal infrastructure overhead and straightforward access to multiple AI providers.
+- **Medium-sized teams:** A good candidate for teams that prioritise managed routing, caching, usage analytics, and integration with Cloudflare's wider platform.
+- **Large enterprises:** Relevant for organisations already using Cloudflare and seeking managed AI traffic controls, although deployment flexibility, advanced governance requirements, and integration needs should be evaluated carefully.
+
+Cloudflare is particularly compelling when operational simplicity and integration with its existing platform are priorities. Teams requiring self-hosting or built-in semantic caching may prefer to evaluate alternatives.
+
 ## 5. Feature Comparison Matrix
 
 The following matrix compares the platforms based on their documented capabilities and deployment models. Feature availability may vary by product version, configuration and subscription plan.
