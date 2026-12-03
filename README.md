@@ -34,8 +34,10 @@ The project evaluates:
 - `report/` — Main technical comparison report.
 - `configs/` — Configuration examples.
 - `diagrams/` — Architecture and request-flow diagrams:
-  - `ai-gateway-architecture.mmd` — Overall AI gateway architecture.
-  - `request-routing-fallback.mmd` — Request routing, retries, and provider fallback.
+  - `ai-gateway-architecture.mmd` — Mermaid source for the overall AI gateway architecture.
+  - `ai-gateway-architecture.png` — Rendered architecture diagram.
+  - `request-routing-fallback.mmd` — Mermaid source for request routing, retries, and provider fallback.
+  - `request-routing-fallback.png` — Rendered request-flow diagram.
 - `references/` — Platform research and supporting sources.
 
 ## Technologies
@@ -58,4 +60,6 @@ The configuration examples are illustrative. They have not all been deployed or 
 
 ## Status
 
-Research, platform comparison, documentation, and illustrative configuration examples completed. Production deployment and live integration testing remain outside the scope of this research project.
+Technical research, platform comparison, documentation, architecture diagrams, and illustrative configuration examples completed.
+
+Live provider integration testing, production deployment, and performance benchmarking across the four gateways remain outside the scope of this project.
