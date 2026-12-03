@@ -1,0 +1,27 @@
+﻿flowchart TD
+    A["Application sends request"] --> B["AI Gateway receives request"]
+    B --> C["Authenticate and validate request"]
+    C --> D["Apply rate limits and budget checks"]
+    D --> E["Select primary provider and model"]
+    E --> F["Send request to primary provider"]
+
+    F --> G{"Request successful?"}
+
+    G -->|"Yes"| H["Process response"]
+    G -->|"No"| I["Check retry policy"]
+
+    I --> J{"Retry allowed?"}
+    J -->|"Yes"| K["Retry primary provider"]
+    K --> G
+
+    J -->|"No"| L{"Fallback available?"}
+    L -->|"Yes"| M["Select fallback provider"]
+    M --> N["Send request to fallback provider"]
+    N --> P{"Fallback successful?"}
+
+    P -->|"Yes"| H
+    P -->|"No"| Q["Return error"]
+
+    L -->|"No"| Q
+    H --> R["Log request and usage"]
+    R --> S["Return response to application"]

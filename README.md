@@ -33,7 +33,9 @@ The project evaluates:
 
 - `report/` — Main technical comparison report.
 - `configs/` — Configuration examples.
-- `diagrams/` — Architecture diagrams.
+- `diagrams/` — Architecture and request-flow diagrams:
+  - `ai-gateway-architecture.mmd` — Overall AI gateway architecture.
+  - `request-routing-fallback.mmd` — Request routing, retries, and provider fallback.
 - `references/` — Platform research and supporting sources.
 
 ## Technologies

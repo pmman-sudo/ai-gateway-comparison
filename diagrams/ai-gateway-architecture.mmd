@@ -1,0 +1,24 @@
+﻿flowchart TB
+    A["Client Application"] -->|"API Request"| B["AI Gateway"]
+
+    subgraph G["AI Gateway"]
+        B --> C["Authentication and Access Control"]
+        C --> D["Request Routing"]
+        D --> E["Rate Limits and Budget Controls"]
+        E --> F["Response Cache"]
+        F -->|"Cache Miss"| H["Provider Selection"]
+        F -->|"Cache Hit"| I["Return Cached Response"]
+        H --> J["Logging and Observability"]
+    end
+
+    J --> K["OpenAI"]
+    J --> L["Anthropic"]
+    J --> M["Google AI"]
+    J --> N["Other LLM Providers"]
+
+    K --> O["Gateway Response"]
+    L --> O
+    M --> O
+    N --> O
+    O --> A
+    I --> A
