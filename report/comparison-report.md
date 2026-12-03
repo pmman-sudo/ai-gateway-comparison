@@ -1,35 +1,101 @@
 ﻿# AI Gateway Comparison Report
 
-**Project:** AI Gateway Comparison  
-**Platforms:** LiteLLM, Portkey, Kong AI Gateway, Cloudflare AI Gateway  
-**Status:** Research in progress  
+**Project:** AI Gateway Comparison
+**Platforms:** LiteLLM, Portkey, Kong AI Gateway, Cloudflare AI Gateway
+**Status:** Completed — research and documentation; configuration examples are illustrative and not production-deployed
 **Date:** December 2026
 
 ---
 
 ## 1. Executive Summary
 
-To be completed.
+This report evaluates four AI gateway platforms: LiteLLM, Portkey, Kong AI Gateway, and Cloudflare AI Gateway. The comparison focuses on provider integration, request routing, fallback mechanisms, response caching, budget management, rate limiting, observability, security, deployment, and operational complexity.
+
+The platforms address similar requirements but differ significantly in deployment models and areas of strength. LiteLLM provides a flexible, developer-oriented gateway with extensive provider integration and self-hosting options. Portkey offers gateway functionality alongside managed observability, routing, caching, and governance capabilities. Kong AI Gateway builds on Kong's API management ecosystem and provides advanced traffic management, consumer controls, and enterprise integration. Cloudflare AI Gateway provides a managed service closely integrated with Cloudflare's wider infrastructure.
+
+There is no universally best platform. Smaller teams may prefer a managed service to reduce infrastructure overhead, while teams requiring deployment control and customisation may favour LiteLLM or Kong. Portkey is attractive where gateway functionality and AI-specific observability are important. The final selection should depend on workload requirements, governance needs, deployment constraints, budget, and operational capacity.
+
 
 ## 2. Introduction
 
 ### 2.1 What Is an AI Gateway?
 
+An AI gateway is an intermediary layer between an application and one or more large language model (LLM) providers. Instead of integrating separately with every provider, an application sends requests through a common gateway interface.
+
+The gateway can handle provider authentication, model selection, request routing, retries, fallback, caching, rate limiting, usage tracking, and observability. It can also apply security policies and organisational controls before requests reach an upstream model provider.
+
+An AI gateway therefore acts as a central control point for managing how applications consume AI services.
+
 ### 2.2 Why Organisations Use AI Gateways
 
+Organisations use AI gateways to simplify integration with multiple model providers and to manage AI usage consistently across applications and teams.
+
+Key benefits include:
+
+- **Provider flexibility:** Applications can switch between providers or models without rewriting every integration.
+- **Reliability:** Retries, load balancing, and fallback routes can reduce the impact of provider outages or request failures.
+- **Cost management:** Usage tracking, budgets, caching, and model selection help control expenditure.
+- **Performance:** Caching and routing can reduce unnecessary upstream calls and improve response times.
+- **Governance and security:** Centralised authentication, access policies, guardrails, and audit capabilities improve control.
+- **Observability:** Centralised logs, metrics, and traces help teams investigate latency, errors, token consumption, and cost.
+
+These benefits depend on the capabilities and configuration of the selected gateway. Not every platform enforces every control in the same way.
+
 ### 2.3 AI Gateway Architecture
+
+A typical AI gateway architecture contains five main components:
+
+1. **Client application:** Sends an AI request to the gateway using an API key or other supported authentication mechanism.
+2. **Gateway layer:** Authenticates the request and applies routing, policy, caching, and rate-limit rules.
+3. **Model providers:** One or more upstream services, such as OpenAI, Anthropic, Google, or self-hosted models.
+4. **State and supporting services:** Databases, caches, configuration stores, and policy services used by the gateway.
+5. **Observability platform:** Receives logs, metrics, and traces for monitoring and analysis.
+
+A request generally travels from the application to the gateway, then to the selected model provider. The gateway returns the response to the application and may record usage, latency, errors, and cost information. Depending on the platform, a failed request may be retried or routed to an alternative provider.
+
+The exact architecture differs between self-hosted gateways and managed services. Self-hosted deployments require the organisation to operate supporting infrastructure, while managed services reduce some operational responsibilities but introduce service and deployment dependencies.
 
 ## 3. Evaluation Criteria
 
 ### 3.1 Request Routing and Provider Fallback
 
+This criterion evaluates how a gateway selects an upstream model provider and responds when a request fails.
+
+The comparison considers provider coverage, model aliases, routing strategies, load balancing, retries, timeouts, fallback chains, and the ability to route requests based on cost, latency, availability, or other conditions.
+
+A useful fallback implementation should distinguish between retrying a failed request against the same provider and switching to a different provider. Teams should also consider provider compatibility, model capability differences, error handling, and the possibility of increased cost from repeated attempts.
+
 ### 3.2 Response Caching
+
+Caching stores eligible responses so that repeated requests can be served without another upstream model call.
+
+The evaluation distinguishes exact-match caching from semantic caching. Exact-match caching generally requires a matching request or cache key. Semantic caching uses embeddings or similarity search to identify requests with sufficiently similar meaning.
+
+Important considerations include cache-key design, time-to-live (TTL), similarity thresholds, namespace isolation, invalidation, privacy, and whether caching is enabled by default. Caching can reduce latency and provider expenditure, but incorrect cache reuse may return an unsuitable response.
 
 ### 3.3 Budget Management and Rate Limiting
 
+Budget management controls expenditure over a defined period or scope, while rate limiting restricts request or token consumption over shorter intervals.
+
+The evaluation considers whether limits can be applied to users, teams, consumers, API keys, models, or providers. It also distinguishes hard enforcement from monitoring, alerts, and reporting.
+
+Teams should verify database and plan requirements, supported limit dimensions, reset periods, distributed enforcement behaviour, and how concurrent requests affect limits. A cost dashboard or alert should not be assumed to block additional requests.
+
 ### 3.4 Observability and Monitoring
 
+Observability refers to the ability to understand gateway and upstream model behaviour through logs, metrics, and traces.
+
+The comparison considers request outcomes, error information, latency, token usage, cost, cache activity, provider performance, and integration with external monitoring platforms. OpenTelemetry support is particularly useful where an organisation already operates a central observability stack.
+
+Sensitive prompts, responses, credentials, and personal information should be handled according to the organisation's retention, access-control, and data-protection requirements.
+
 ### 3.5 Self-Hosting and Deployment
+
+Deployment flexibility affects operational control, infrastructure cost, security boundaries, and maintenance effort.
+
+The evaluation considers self-hosted, managed, and hybrid deployment options; container and Kubernetes support; configuration management; database and cache dependencies; upgrades; scaling; and the operational skills required.
+
+Self-hosting can provide greater control over data paths and infrastructure but transfers responsibility for availability, security updates, scaling, and monitoring to the organisation. Managed services reduce some of that burden but create reliance on the vendor's platform, availability, pricing, and supported deployment model.
 
 ## 4. Platform Analysis
 
@@ -252,7 +318,6 @@ The following matrix compares the platforms based on their documented capabiliti
 
 ### 6.1 Provider Fallback Chain
 
-
 LiteLLM can provide automatic provider failover through its routing configuration. In this example, an application sends requests to the `reliable-chat` model group. LiteLLM first attempts the OpenAI deployment and uses the Anthropic deployment as a fallback when the primary group cannot successfully serve the request.
 
 The configuration is stored in `configs/litellm-fallback.yaml`.
@@ -283,21 +348,108 @@ API credentials are referenced through environment variables rather than stored 
 - The example requires valid provider credentials and model availability.
 - The YAML file passed a syntax validation check using PyYAML. Runtime compatibility and provider connectivity require separate testing.
 
-
 ### 6.2 Per-Team Budgets and Rate Limits
 
+The example file `configs/litellm-team-limits.json` contains an illustrative request body for creating a LiteLLM team through the team-management API.
+
+The example defines:
+
+- Team alias: `platform-engineering`
+- Allowed model: `reliable-chat`
+- Maximum budget: USD 500
+- Budget duration: 30 days
+- Request limit: 1,200 requests per minute
+- Token limit: 200,000 tokens per minute
+- Maximum parallel requests: 20
+
+The payload is intended for the LiteLLM Proxy team-creation endpoint, such as `/team/new`, and must be submitted using an authorised proxy master key. It is not a standalone proxy configuration file. The team limits must be supported by the deployed LiteLLM version and configuration.
+
+**Important deployment requirement:** LiteLLM budget enforcement requires a configured database. A deployment without the required database should not be assumed to enforce team budgets correctly. The example has been checked as valid JSON, but it has not been submitted to a live LiteLLM Proxy.
+
+Kong AI Gateway provides another approach through its AI Rate Limiting Advanced policy. It can apply token- and cost-based limits across supported consumer and request dimensions. Teams should distinguish this enforcement policy from Kong AI Cost Management, which provides cost tracking and alerting rather than equivalent request blocking. Because usage is measured after an upstream response, concurrent requests can cause temporary limit overshoot.
+
 ### 6.3 Additional Routing or Observability Example
+
+The file `configs/kong-opentelemetry-policy.yaml` illustrates a Kong AI Gateway OpenTelemetry policy configured to export metrics to an OpenTelemetry Collector.
+
+The example enables AI-specific metrics, latency metrics, request metrics, and bandwidth metrics. It sets a push interval of 10 seconds and uses an OTLP HTTP metrics endpoint at `http://otel-collector:4318/v1/metrics`.
+
+The `AI_GATEWAY_ID` environment variable is a placeholder that must resolve to the target AI Gateway ID. The collector hostname and endpoint must also be changed to match the deployment environment and must be reachable from the Kong data plane.
+
+This example uses Kong-specific `kongctl` YAML tags (`!lookup` and `!env`). It is therefore not a generic YAML configuration and has not been validated or deployed with a live Kong environment. The example demonstrates the intended policy structure rather than a production-ready deployment.
 
 ## 7. Recommendations by Team Size
 
 ### 7.1 Small Teams
 
+**Suggested starting point: Cloudflare AI Gateway or LiteLLM.**
+
+Cloudflare AI Gateway is worth considering when a team wants a managed gateway with limited infrastructure administration and already uses, or is comfortable adopting, Cloudflare services. Its managed model reduces the need to operate a separate gateway stack.
+
+LiteLLM is a strong alternative for teams that prefer an open-source, self-hosted solution and want broad provider support. However, the team must be prepared to operate the proxy and supporting database and cache infrastructure where required.
+
+The decision should balance operational simplicity against deployment control and customisation.
+
 ### 7.2 Medium-Sized Teams
+
+**Suggested starting point: LiteLLM or Portkey.**
+
+LiteLLM is suitable for teams that need flexible provider routing, custom integrations, self-hosting, and control over infrastructure. Its budget and team controls can support shared usage management when the required database infrastructure is configured.
+
+Portkey is attractive where managed gateway capabilities, centralised observability, routing policies, caching, and governance are priorities. Teams should confirm which features are available in their selected deployment and commercial plan.
+
+A medium-sized organisation should evaluate integration effort, operational ownership, cost visibility, access control, and the ability to scale across multiple applications.
 
 ### 7.3 Large Enterprises
 
+**Suggested starting point: Kong AI Gateway or Portkey, subject to enterprise requirements.**
+
+Kong AI Gateway is a strong candidate for organisations already invested in Kong's API management ecosystem or requiring advanced traffic policies, consumer and group controls, and integration with enterprise infrastructure. Its deployment and licensing model should be assessed against operational requirements.
+
+Portkey may be appropriate where AI-specific routing, observability, governance, and managed capabilities align with enterprise needs. Its acquisition by Palo Alto Networks in May 2026 is also relevant when assessing vendor strategy and product direction.
+
+Large organisations should conduct a proof of concept covering security, identity integration, auditability, data residency, high availability, performance, support arrangements, pricing, and policy enforcement under concurrent load. No platform should be selected solely on feature count.
+
 ## 8. Limitations and Trade-offs
+
+This comparison is based on documented platform capabilities and configuration examples. Features, names, deployment options, pricing, and plan availability can change between product versions. Some capabilities may require specific editions, plugins, managed services, or supporting infrastructure.
+
+The configuration examples are illustrative rather than production deployments. The LiteLLM JSON payload was validated for JSON syntax, but it was not submitted to a live proxy. The Kong OpenTelemetry policy has not been validated with `kongctl` or deployed against a live gateway and collector. The LiteLLM fallback example was syntax-checked, but syntax validation does not establish provider connectivity or successful runtime failover.
+
+The platforms also differ in important ways:
+
+- Self-hosted deployments provide control but require infrastructure operations, upgrades, security maintenance, and monitoring.
+- Managed services reduce operational overhead but create vendor, service availability, and pricing dependencies.
+- Budget monitoring and hard budget enforcement are not interchangeable.
+- Exact-match caching and semantic caching have different correctness and privacy implications.
+- Provider fallback does not guarantee equivalent model behaviour, response quality, or pricing.
+- Usage-based limits may be affected by concurrent requests and the timing of usage measurement.
+- Product documentation describes supported capabilities, but actual behaviour should be verified against the deployed version and plan.
+
+A production evaluation should include realistic workloads, failure scenarios, security testing, load testing, and a review of the vendor's current documentation and commercial terms.
 
 ## 9. Conclusion
 
+AI gateways provide a common layer for managing model-provider access, routing, reliability, caching, usage controls, security, and observability. LiteLLM, Portkey, Kong AI Gateway, and Cloudflare AI Gateway all address these needs, but their deployment models and strengths differ.
+
+LiteLLM stands out for open-source flexibility and self-hosted provider integration. Portkey combines gateway capabilities with AI-focused observability and governance. Kong is compelling for organisations seeking advanced API management and enterprise traffic controls. Cloudflare offers a managed gateway integrated with its wider network and developer platform.
+
+The most appropriate choice depends on the organisation's technical environment, team size, operational capacity, governance requirements, and cost model. A proof of concept using representative workloads is recommended before making a production decision.
+
 ## 10. References
+
+The following official documentation and announcements support the platform analysis and configuration examples. Documentation should be rechecked against the exact product version and plan used during implementation.
+
+1. LiteLLM Documentation — Proxy reliability and fallbacks: https://docs.litellm.ai/docs/proxy/reliability
+2. LiteLLM Documentation — Proxy users, teams, budgets, and limits: https://docs.litellm.ai/docs/proxy/users
+3. LiteLLM Documentation — Proxy configuration: https://docs.litellm.ai/docs/proxy/configuration/api
+4. Portkey Gateway — Official source repository and feature documentation: https://github.com/Portkey-AI/gateway
+5. Portkey Documentation: https://docs.portkey.ai/docs/
+6. Palo Alto Networks — Completion of Portkey acquisition, 29 May 2026: https://paloaltonetworks.gcs-web.com/news-releases/news-release-details/palo-alto-networks-completes-acquisition-portkey-secure-ai
+7. Kong AI Gateway — OpenTelemetry policy: https://developer.konghq.com/ai-gateway/policies/opentelemetry/
+8. Kong AI Gateway — AI Rate Limiting Advanced policy: https://developer.konghq.com/ai-gateway/policies/ai-rate-limiting-advanced/
+9. Kong AI Gateway — AI metrics: https://developer.konghq.com/ai-gateway/ai-otel-metrics/
+10. Cloudflare AI Gateway — Routing: https://developers.cloudflare.com/ai-gateway/features/routing/
+11. Cloudflare AI Gateway — Caching: https://developers.cloudflare.com/ai-gateway/features/caching/
+12. Cloudflare AI Gateway — Spend limits: https://developers.cloudflare.com/ai-gateway/features/spend-limits/
+13. Cloudflare AI Gateway — Gateway configuration and retries: https://developers.cloudflare.com/ai-gateway/configuration/manage-gateway/

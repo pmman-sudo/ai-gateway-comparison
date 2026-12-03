@@ -9,31 +9,32 @@ A technical research project comparing four AI gateway platforms:
 
 ## Project Objective
 
-Research and compare AI gateways that sit between applications
-and Large Language Model (LLM) providers.
+Research and compare AI gateways that sit between applications and Large Language Model (LLM) providers.
 
 The project evaluates:
 
-- Request routing and provider fallback
-- Response caching
+- Provider integration, request routing, and fallback
+- Exact-match and semantic response caching
 - Budget management and rate limiting
 - Observability and monitoring integrations
-- Self-hosting and deployment options
+- Security and governance capabilities
+- Self-hosting, managed deployment, and operational complexity
 
 ## Deliverables
 
-1. Technical feature comparison matrix.
-2. Example provider fallback configuration.
-3. Example per-team budget and rate-limit configuration.
-4. Additional routing or observability configuration.
-5. Recommendations based on team size.
+1. Technical feature comparison matrix covering all four platforms.
+2. LiteLLM provider fallback configuration.
+3. LiteLLM per-team budget and rate-limit API example.
+4. Kong AI Gateway OpenTelemetry policy example.
+5. Recommendations for small teams, medium-sized teams, and large enterprises.
+6. Technical report covering platform analysis, evaluation criteria, limitations, trade-offs, and references.
 
 ## Project Structure
 
-- report/: Main technical research report.
-- configs/: Configuration examples.
-- diagrams/: Architecture diagrams.
-- references/: Research sources.
+- `report/` — Main technical comparison report.
+- `configs/` — Configuration examples.
+- `diagrams/` — Architecture diagrams.
+- `references/` — Platform research and supporting sources.
 
 ## Technologies
 
@@ -45,6 +46,14 @@ The project evaluates:
 - JSON
 - Git
 
+## Configuration Notes
+
+The configuration examples are illustrative. They have not all been deployed or tested against live gateway services.
+
+- LiteLLM fallback YAML: syntax-validated.
+- LiteLLM team-limits JSON: JSON-validated; requires a running LiteLLM Proxy and database-backed budget enforcement.
+- Kong OpenTelemetry policy: uses Kong-specific `kongctl` YAML tags and requires validation in a Kong environment.
+
 ## Status
 
-Research in progress.
+Research, platform comparison, documentation, and illustrative configuration examples completed. Production deployment and live integration testing remain outside the scope of this research project.

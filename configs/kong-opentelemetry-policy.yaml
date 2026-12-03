@@ -1,0 +1,14 @@
+﻿ai_gateway_policies:
+  - ref: opentelemetry
+    ai_gateway: !lookup {id: !env AI_GATEWAY_ID}
+    display_name: AI Gateway OpenTelemetry Metrics
+    name: opentelemetry
+    type: opentelemetry
+    config:
+      metrics:
+        endpoint: http://otel-collector:4318/v1/metrics
+        push_interval: 10
+        enable_ai_metrics: true
+        enable_latency_metrics: true
+        enable_request_metrics: true
+        enable_bandwidth_metrics: true
