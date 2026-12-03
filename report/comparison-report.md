@@ -55,6 +55,10 @@ A request generally travels from the application to the gateway, then to the sel
 
 The exact architecture differs between self-hosted gateways and managed services. Self-hosted deployments require the organisation to operate supporting infrastructure, while managed services reduce some operational responsibilities but introduce service and deployment dependencies.
 
+![AI Gateway Architecture](../diagrams/ai-gateway-architecture.png)
+
+*Figure 1: High-level architecture of an AI gateway and its connected model providers.*
+
 ## 3. Evaluation Criteria
 
 ### 3.1 Request Routing and Provider Fallback
@@ -64,6 +68,10 @@ This criterion evaluates how a gateway selects an upstream model provider and re
 The comparison considers provider coverage, model aliases, routing strategies, load balancing, retries, timeouts, fallback chains, and the ability to route requests based on cost, latency, availability, or other conditions.
 
 A useful fallback implementation should distinguish between retrying a failed request against the same provider and switching to a different provider. Teams should also consider provider compatibility, model capability differences, error handling, and the possibility of increased cost from repeated attempts.
+
+![AI Gateway Request Routing and Fallback](../diagrams/request-routing-fallback.png)
+
+*Figure 2: Request processing, retry decisions, and provider fallback flow.*
 
 ### 3.2 Response Caching
 
