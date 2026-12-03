@@ -11,7 +11,7 @@
 
 This report evaluates four AI gateway platforms: LiteLLM, Portkey, Kong AI Gateway, and Cloudflare AI Gateway. The comparison focuses on provider integration, request routing, fallback mechanisms, response caching, budget management, rate limiting, observability, security, deployment, and operational complexity.
 
-The platforms address similar requirements but differ significantly in deployment models and areas of strength. LiteLLM provides a flexible, developer-oriented gateway with extensive provider integration and self-hosting options. Portkey offers gateway functionality alongside managed observability, routing, caching, and governance capabilities. Kong AI Gateway builds on Kong's API management ecosystem and provides advanced traffic management, consumer controls, and enterprise integration. Cloudflare AI Gateway provides a managed service closely integrated with Cloudflare's wider infrastructure.
+The platforms address similar requirements but differ significantly in deployment models and areas of strength. LiteLLM provides a flexible, developer-oriented gateway with extensive provider integration and self-hosting options. Portkey offers gateway functionality alongside managed observability, routing, caching, and governance capabilities. Kong AI Gateway builds on Kong's API management ecosystem and provides advanced traffic management, consumer controls, and enterprise integration. Cloudflare AI Gateway provides a managed service closely integrated with Cloudflare's wider infrastructure. Feature availability, enforcement behaviour, and deployment options may vary by product edition, subscription plan, and configuration.
 
 There is no universally best platform. Smaller teams may prefer a managed service to reduce infrastructure overhead, while teams requiring deployment control and customisation may favour LiteLLM or Kong. Portkey is attractive where gateway functionality and AI-specific observability are important. The final selection should depend on workload requirements, governance needs, deployment constraints, budget, and operational capacity.
 
@@ -48,7 +48,7 @@ A typical AI gateway architecture contains five main components:
 1. **Client application:** Sends an AI request to the gateway using an API key or other supported authentication mechanism.
 2. **Gateway layer:** Authenticates the request and applies routing, policy, caching, and rate-limit rules.
 3. **Model providers:** One or more upstream services, such as OpenAI, Anthropic, Google, or self-hosted models.
-4. **State and supporting services:** Databases, caches, configuration stores, and policy services used by the gateway.
+4. **State and supporting services:** Where required, databases, caches, configuration stores, and policy services supporting gateway operation.
 5. **Observability platform:** Receives logs, metrics, and traces for monitoring and analysis.
 
 A request generally travels from the application to the gateway, then to the selected model provider. The gateway returns the response to the application and may record usage, latency, errors, and cost information. Depending on the platform, a failed request may be retried or routed to an alternative provider.
@@ -72,6 +72,8 @@ A useful fallback implementation should distinguish between retrying a failed re
 ![AI Gateway Request Routing and Fallback](../diagrams/request-routing-fallback.png)
 
 *Figure 2: Request processing, retry decisions, and provider fallback flow.*
+
+Fallback is not guaranteed to preserve identical model behaviour, output quality, latency, or pricing across providers.
 
 ### 3.2 Response Caching
 
@@ -151,7 +153,7 @@ control, flexible provider routing and customisation.
 
 Portkey is an AI Gateway that provides a unified interface for applications accessing multiple large language model providers. It centralises model integration, request routing, reliability controls, caching, observability and usage governance.
 
-Its product materials advertise integrations with more than 1,600 models and 50+ providers, including hosted and self-hosted deployments.
+Portkey provides integrations with a broad range of hosted and self-hosted models and providers.
 
 **Routing and reliability:**
 
@@ -305,7 +307,7 @@ The following matrix compares the platforms based on their documented capabiliti
 | **Retries and fallbacks** | Configurable retries, cooldowns and fallback deployments. | Configurable retries, timeouts and fallback strategies. | Retries, timeouts, provider failover and configurable failure criteria. | Configurable retries, backoff and fallback paths in dynamic routing. |
 | **Exact-match caching** | Supported through configured cache backends. | Supported. | Supported through AI Gateway caching features. | Supported; response caching is disabled by default. |
 | **Semantic caching** | Supported through vector-search integrations such as Qdrant. | Supported, subject to configuration and plan availability. | Supported through semantic caching integrations; availability depends on edition and configuration. | Not provided by its documented standard response-cache feature. |
-| **Budget enforcement** | Global, team and user budgets; team/user enforcement requires PostgreSQL. | Virtual-key and usage policies provide cost controls; verify the specific enforcement capability and plan. | AI Rate Limiting Advanced can enforce token- and cost-based limits. AI Cost Management budgets are for tracking and alerts, not request blocking. | Spend limits can block subsequent requests when supported budget thresholds are reached. |
+| **Budget enforcement** | Global, team and user budgets are supported. Budget enforcement requires a configured PostgreSQL database; Redis supports shared spend counters across workers and replicas | Virtual-key and usage policies provide cost controls; verify the specific enforcement capability and plan. | AI Rate Limiting Advanced can enforce token- and cost-based limits. AI Cost Management budgets are for tracking and alerts, not request blocking. | Spend limits can block subsequent requests when supported budget thresholds are reached. |
 | **Cost tracking and alerts** | Usage and cost tracking with configurable budget controls. | Usage and cost analytics, with policy-based controls. | Cost dashboards and AI Cost Management budgets for monitoring and alerts. | Cost analytics and configurable spend limits. |
 | **Rate limiting** | RPM, TPM and concurrency controls; Redis can coordinate distributed deployments. | Configurable request and usage limits. | Advanced rate-limiting policies, including token and cost-related limits. | Request-volume rate limiting with configurable windows. |
 | **Observability** | Integrations including Prometheus, OpenTelemetry, Langfuse and Datadog. | Request logs, traces, latency, usage and cost analytics; OpenTelemetry support. | Logs, metrics, AI dashboards and OpenTelemetry integrations. | Request logs, analytics, latency, token usage, cost and cache information. |
