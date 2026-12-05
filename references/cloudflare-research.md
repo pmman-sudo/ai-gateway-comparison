@@ -209,6 +209,7 @@ Medium-sized teams can benefit from model aliases, dynamic routing, spend limits
 Larger organizations can use Cloudflare's routing, DLP, guardrails, and observability capabilities. However, they should evaluate service limits, logging retention, governance requirements, and dependence on the Cloudflare platform before adopting it as a central AI gateway.
 
 ## 6. Sources
+The following sources were consulted on 2026-12-05. Features, pricing and licensing should be rechecked against the current documentation and selected deployment plan.
 
 1. Cloudflare AI Gateway Overview: https://developers.cloudflare.com/ai-gateway/
 

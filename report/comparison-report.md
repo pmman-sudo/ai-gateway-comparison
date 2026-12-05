@@ -1,4 +1,4 @@
-﻿# AI Gateway Comparison Report
+# AI Gateway Comparison Report
 
 **Project:** AI Gateway Comparison
 **Platforms:** LiteLLM, Portkey, Kong AI Gateway, Cloudflare AI Gateway
@@ -313,6 +313,12 @@ The following matrix compares the platforms based on their documented capabiliti
 | **Observability** | Integrations including Prometheus, OpenTelemetry, Langfuse and Datadog. | Request logs, traces, latency, usage and cost analytics; OpenTelemetry support. | Logs, metrics, AI dashboards and OpenTelemetry integrations. | Request logs, analytics, latency, token usage, cost and cache information. |
 | **Security and access control** | Virtual keys, teams, model access controls and guardrails. | API-key management, access controls, guardrails and data-protection features. | AI Consumers, Consumer Groups, access policies, prompt protection and PII controls. | Gateway authentication, API-key handling, DLP and guardrails. |
 | **Deployment model** | Self-hosted, including Docker and Kubernetes, or managed options. | Hosted and self-hosted deployment options. | Konnect-managed control plane with customer-hosted data planes, or self-managed deployment. | Cloudflare-managed service integrated with its edge platform. |
+| **Keycloak identity integration** | JWT and OIDC-related options are documented; validate Keycloak issuer, claim mapping and admin SSO requirements. SCIM support is not confirmed. | Confirm SSO, OIDC, user provisioning and SCIM capabilities with the selected plan. | Evaluate Kong identity and OIDC options, consumer mapping and licensing. | Keycloak federation may be possible through Cloudflare Zero Trust; validate the complete identity flow. |
+| **Nomad deployment** | Self-hosted proxy can be evaluated as a Nomad workload with PostgreSQL and Redis as supporting services. No dedicated Nomad operator is assumed. | Confirm whether the selected self-hosted offering supports the required Nomad deployment model. | Self-managed components can be evaluated as Nomad workloads; validate topology and dependencies. | Cloudflare-managed gateway; it is not deployed as a Nomad workload. |
+| **Prometheus, OpenTelemetry and Loki** | Prometheus metrics and OpenTelemetry integrations are documented; Loki integration can use an OpenTelemetry Collector pipeline. | Validate telemetry export formats and collector integration for the selected plan. | OpenTelemetry policy and AI metrics are documented; validate export to the existing collector and onward to Loki and Prometheus. | Uses Cloudflare-managed analytics and logs; validate export and retention requirements. |
+| **Apache APISIX coexistence** | Can be evaluated behind APISIX as an upstream AI gateway. Define ownership of authentication, rate limits, retries and logging. | Can be evaluated behind APISIX if the selected deployment exposes the required API; validate routing and identity propagation. | Can coexist behind APISIX or be assessed as a potential replacement. Avoid overlapping policy ownership. | Can be called directly or routed through APISIX; validate network path and authentication. |
+| **Security and guardrails** | Supports configurable guardrail integrations; test PII detection, prompt-injection controls, content safety and failure behaviour. | Validate guardrails, data protection, policy enforcement and audit capabilities against Acumen requirements. | Evaluate prompt protection, PII controls, policy enforcement and licensing requirements. | Evaluate DLP and guardrail coverage, enforcement and data handling across provider paths. |
+| **Migration and portability** | Virtual keys, routing configuration, logs, prompts, policies and cache contents may need mapping or transformation. | Assess portability of virtual keys, logs, prompt templates, routing policies and analytics. | AI-specific policies and consumer mappings require migration work even where Kong configuration is reusable. | Plan for exporting logs and rebuilding provider routing and policies elsewhere. |
 | **Operational complexity** | Medium to high when self-hosted; infrastructure and supporting services require management. | Depends on whether hosted or self-hosted; self-hosting adds operational responsibility. | Medium to high, particularly for self-managed deployments and advanced configurations. | Generally lower gateway infrastructure burden because Cloudflare operates the service. |
 
 ### 5.1 Important Comparison Notes
@@ -388,6 +394,8 @@ The `AI_GATEWAY_ID` environment variable is a placeholder that must resolve to t
 
 This example uses Kong-specific `kongctl` YAML tags (`!lookup` and `!env`). It is therefore not a generic YAML configuration and has not been validated or deployed with a live Kong environment. The example demonstrates the intended policy structure rather than a production-ready deployment.
 
+**Tooling requirement:** This policy format uses kongctl declarative tags and requires decK or kongctl tooling to apply, not plain kubectl apply. Use the compatible Kong declarative workflow for the specific resource and deployment type.
+
 ## 7. Recommendations by Team Size
 
 ### 7.1 Small Teams
@@ -420,6 +428,108 @@ Portkey may be appropriate where AI-specific routing, observability, governance,
 
 Large organisations should conduct a proof of concept covering security, identity integration, auditability, data residency, high availability, performance, support arrangements, pricing, and policy enforcement under concurrent load. No platform should be selected solely on feature count.
 
+### 7.4 Springer's Capital Acumen: Environment-Specific Assessment
+
+For Springer's Capital Acumen, the gateway decision should account for the existing or proposed Nomad, PostgreSQL, Redis, Keycloak, APISIX, Prometheus and Loki environment. These are evaluation assumptions, not confirmation that every integration is already deployed or configured.
+
+**Initial recommendation: evaluate LiteLLM first in a controlled proof of concept.**
+
+LiteLLM is a reasonable first candidate because its self-hosted proxy can be assessed alongside PostgreSQL and Redis, it documents Prometheus metrics and OpenTelemetry integrations, and it supports configurable routing, fallback, budgets and guardrails. This makes it a practical candidate for testing within a Nomad-based environment without immediately replacing the existing API gateway.
+
+The proof of concept must validate the following before production selection:
+
+1. **Nomad deployment:** Run the proxy as a Nomad workload and validate health checks, service discovery, secrets, rolling updates, scaling and recovery. Test PostgreSQL and Redis connectivity, persistence and failure behaviour.
+2. **Keycloak integration:** Validate OIDC or JWT issuer configuration, token validation, claim mapping, role or team mapping and administrative SSO. Do not assume SCIM provisioning is available.
+3. **APISIX coexistence:** Test the request path `Application → APISIX → LiteLLM → Model Provider`. Decide which gateway owns authentication, rate limiting, retries, routing and request logging to avoid duplicated or conflicting policies.
+4. **Monitoring:** Export gateway metrics and traces through the chosen Prometheus and OpenTelemetry pipeline. Confirm whether logs can reach Loki through an OpenTelemetry Collector, and test dashboards, alerting and retention.
+5. **Security:** Test PII detection, prompt-injection controls, content-safety policies, audit logging and failure behaviour. Document whether each control fails open or closed.
+6. **Reliability and cost:** Exercise provider failures, fallback behaviour, rate limits, budget enforcement, concurrent requests and realistic token volumes. Measure latency and operational overhead.
+
+**Alternative candidates**
+
+- **Kong AI Gateway:** Evaluate if Acumen wants to consolidate AI traffic controls with broader Kong API management. Compare the migration effort and operational implications of introducing Kong alongside, or instead of, APISIX.
+- **Portkey:** Keep on the shortlist if its selected commercial or self-hosted offering meets identity, deployment, telemetry, security and data-governance requirements. Confirm plan-specific features before selection.
+- **Cloudflare AI Gateway:** Include as a managed-service benchmark for operational simplicity and external-provider routing. It does not meet a requirement to run the gateway itself as a Nomad workload.
+
+**Decision:** Do not select a production platform based on feature count alone. Complete the integration and workload tests above, compare total operating cost and engineering effort, and then decide whether to retain APISIX with an AI gateway behind it or replace part of the existing gateway layer.
+
+### 7.5 Springer's Capital Acumen: Indicative Cost Model
+
+This model estimates the gateway-related cost of processing 100,000 AI requests per month across two model providers. It assumes that Acumen can reuse its existing or proposed Nomad, PostgreSQL, Redis, Keycloak, APISIX, Prometheus and Loki environment. These are evaluation assumptions, not verified infrastructure capacity or zero-cost resources.
+
+#### Scenario assumptions
+
+- Monthly gateway requests: 100,000.
+- Model providers: 2.
+- Illustrative traffic distribution: 50,000 requests per provider. Actual traffic may be uneven.
+- Existing infrastructure: Nomad, PostgreSQL, Redis, Keycloak, APISIX, Prometheus and Loki.
+- Average input tokens, average output tokens, model selection and provider prices: not yet established.
+- Currency: USD, before taxes, foreign-exchange costs and any applicable payment fees.
+
+#### Published gateway pricing
+
+| Platform | Published pricing relevant to this scenario | Acumen cost consideration |
+|---|---|---|
+| LiteLLM Open Source | $0 licence fee for self-hosting. Enterprise pricing is quote-based. | Reuse of Nomad, PostgreSQL and Redis may reduce incremental infrastructure requirements, but compute, storage, backups, monitoring, upgrades and engineering time must still be costed. |
+| Portkey Production | $49/month, including 100,000 recorded logs per month. The pricing page lists $9/month for each additional 100,000 requests, up to 3 million requests. Enterprise pricing is custom. | Confirm whether the selected deployment, log retention, security, SSO and data-residency requirements require an Enterprise plan or a different commercial arrangement. |
+| Kong Konnect AI Management Plus | Published Plus pricing starts at $25/month plus usage and includes 1 million AI Gateway requests per month. Additional volume is listed at $200/month per additional million requests. Hybrid AI Gateway control planes cost $200/month each. AI models proxied through paid AI plugins are listed at $100/month per model. Fully self-hosted AI Gateway pricing is custom. | The 100,000-request scenario is below the advertised request allowance. A hybrid deployment starts with a $200/month control-plane charge before additional applicable costs. Acumen must also account for any paid plugins, model-proxy charges, support and APISIX coexistence requirements. |
+| Cloudflare AI Gateway | Core gateway access and Unified Billing are distinct pricing considerations. Unified Billing adds a 5% fee to credits purchased through that billing option; provider inference is charged at the applicable provider rates. Other services, such as log export or guardrail inference, may have separate charges. | Include the 5% fee only if Acumen elects Unified Billing, and calculate it against credits purchased rather than gateway request volume. Confirm current logging, retention, export and guardrail charges for the intended configuration. |
+
+Published prices are indicative and can change. They are not equivalent deployment offers: managed, hybrid and self-hosted options have different commercial and operational terms. Confirm the selected plan, metering basis, feature entitlements, retention, support and deployment model with each vendor before procurement.
+
+#### Model inference cost
+
+Gateway fees must be separated from model-provider inference charges. Estimate inference cost using actual token usage and the selected models:
+
+Monthly inference cost:
+
+Sum across providers of:
+
+- (Monthly requests to provider × average input tokens per request ÷ 1,000,000 × input price per million tokens)
+- plus (Monthly requests to provider × average output tokens per request ÷ 1,000,000 × output price per million tokens).
+
+For an illustrative 50/50 request split, each provider receives 50,000 requests per month. The input and output token averages and the model prices must be obtained from Acumen workload measurements and current provider pricing. Do not treat the two providers as having identical token prices or response lengths unless measured evidence supports that assumption.
+
+For Cloudflare Unified Billing, the additional billing fee is:
+
+5% × value of credits purchased through Unified Billing.
+
+This fee is separate from the underlying inference cost and should only be included when Acumen chooses that billing method.
+
+#### Total cost of ownership
+
+A fair comparison should include more than the gateway subscription or licence:
+
+1. **Gateway charges:** Subscription, request-volume charges, enterprise licence, paid plugins and support.
+2. **Inference charges:** Input and output tokens billed by each model provider, including any provider-specific discounts or commitments.
+3. **Infrastructure:** Incremental Nomad CPU and memory, PostgreSQL storage and backups, Redis capacity, network traffic, log retention and monitoring. Existing infrastructure should not be treated as free if it requires additional capacity.
+4. **Engineering effort:** Initial deployment, Keycloak integration, APISIX routing, telemetry integration, security testing, upgrades and ongoing incident response. Estimate this in engineering days and apply Acumen's internal daily cost rate.
+5. **Migration and exit:** Configuration translation, virtual-key recreation, prompt and guardrail migration, historical log export and cache rebuilding.
+
+A practical monthly comparison is:
+
+Gateway and platform charges + model inference + incremental infrastructure + monthly operational engineering cost.
+
+One-time implementation and migration effort should be reported separately, then amortised over an explicitly chosen evaluation period if a fully loaded monthly figure is required.
+
+#### Preliminary cost interpretation
+
+- **LiteLLM:** Potentially attractive where self-hosting and reuse of existing infrastructure are priorities. The absence of a licence fee does not eliminate infrastructure or engineering costs.
+- **Portkey:** Provides a clear published Production entry price, but Acumen should verify the required enterprise security, identity, deployment and data-governance features before treating $49/month as a viable production estimate.
+- **Kong:** The published Konnect Plus request allowance is above this scenario's volume. However, the appropriate deployment model, paid plugins and the cost of coexistence with APISIX need confirmation.
+- **Cloudflare:** Offers a managed option that avoids running the gateway as a Nomad workload. Include the 5% Unified Billing fee only if that billing option is selected, along with any separately priced observability exports or guardrail inference.
+
+**Recommendation:** Do not declare a lowest-cost platform until Acumen measures average input and output tokens, provider traffic distribution, model prices, required plan features and incremental infrastructure use. Run the same representative workload through each shortlisted platform and compare monthly gateway charges, inference spend, operational effort and migration exposure.
+
+**Pricing sources (accessed 5 December 2026):**
+
+1. LiteLLM pricing: https://www.litellm.ai/pricing
+2. LiteLLM Enterprise: https://docs.litellm.ai/docs/enterprise
+3. Portkey pricing: https://portkey.ai/pricing
+4. Kong Konnect pricing: https://konghq.com/pricing
+5. Cloudflare AI Gateway Unified Billing: https://developers.cloudflare.com/ai-gateway/features/unified-billing/
+6. Cloudflare AI Gateway pricing: https://developers.cloudflare.com/ai-gateway/reference/pricing/
+
 ## 8. Limitations and Trade-offs
 
 This comparison is based on documented platform capabilities and configuration examples. Features, names, deployment options, pricing, and plan availability can change between product versions. Some capabilities may require specific editions, plugins, managed services, or supporting infrastructure.
@@ -435,6 +545,29 @@ The platforms also differ in important ways:
 - Provider fallback does not guarantee equivalent model behaviour, response quality, or pricing.
 - Usage-based limits may be affected by concurrent requests and the timing of usage measurement.
 - Product documentation describes supported capabilities, but actual behaviour should be verified against the deployed version and plan.
+
+### 8.1 Migration Cost and Vendor Lock-in
+
+Moving between AI gateway platforms involves more than changing an API endpoint. Although many gateways expose OpenAI-compatible APIs, gateway-specific configurations and operational data are not automatically portable.
+
+The main migration considerations include:
+
+- **Virtual keys and credentials:** Recreate virtual keys, service accounts, provider credentials, access policies and associated permissions. Secrets should be transferred through an approved secrets-management process rather than copied into configuration files.
+- **Routing and fallback policies:** Map model aliases, provider priorities, retry rules, fallback chains, load-balancing settings and model-specific parameters to the destination platform.
+- **Logs and analytics:** Export and retain logs, usage records, audit trails and cost reports where supported. Confirm export formats, retention periods and whether historical analytics can be imported into the replacement platform.
+- **Prompt templates and guardrails:** Rebuild or translate prompt templates, PII detection rules, prompt-injection controls, content-safety policies and other platform-specific policies. Test behaviour because equivalent feature names do not guarantee equivalent enforcement.
+- **Caching:** Treat cache contents and cache keys as implementation-specific unless compatibility is demonstrated. Plan for cache invalidation or gradual cache warming after migration.
+- **Operational integration:** Recreate dashboards, alerts, telemetry pipelines, health checks, deployment configuration, access controls and incident-response procedures.
+
+A migration assessment should identify which assets can be exported, which require transformation and which must be recreated. Acumen should maintain gateway configuration in version control, document provider-independent interfaces, retain required audit data independently where practical, and test an exit procedure before committing to a platform.
+
+### 8.2 When an AI Gateway Is Not Necessary
+
+An AI gateway may be unnecessary for a small application that uses one model provider, has straightforward authentication, and does not need centralized routing, provider fallback, shared budgets, governance or cross-application observability.
+
+In that situation, calling the provider directly through its SDK can reduce infrastructure, configuration and operational complexity. Introducing a gateway adds another network hop, service dependency and potential failure domain that must be monitored and maintained.
+
+A gateway becomes more valuable when multiple applications or providers need shared policy enforcement, centralized usage controls, consistent observability, provider flexibility or governance. The decision should be based on those requirements rather than adopting a gateway by default.
 
 A production evaluation should include realistic workloads, failure scenarios, security testing, load testing, and a review of the vendor's current documentation and commercial terms.
 
