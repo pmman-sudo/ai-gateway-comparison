@@ -1,4 +1,4 @@
-﻿
+
 
 # Kong AI Gateway Research
 
@@ -302,6 +302,12 @@ Some Konnect services, including the documented AI Cost Management budgets, are 
 
 
 
+### 2.8 Declarative Configuration Tooling
+
+The example in configs/kong-opentelemetry-policy.yaml uses Kong declarative YAML extensions, including !lookup and !env. These tags are not standard YAML features understood by Kubernetes tooling.
+
+This policy format uses kongctl declarative tags and requires decK or kongctl tooling to apply, not plain kubectl apply. Use the compatible Kong declarative workflow for the specific resource and deployment type. Do not treat this file as a Kubernetes manifest.
+
 ## 3. Strengths
 
 
@@ -363,6 +369,7 @@ These are preliminary assessments. Final recommendations should consider licensi
 
 
 ## 6. Sources
+The following sources were consulted on 2026-12-05. Features, pricing and licensing should be rechecked against the current documentation and selected deployment plan.
 
 
 

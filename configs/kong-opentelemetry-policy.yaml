@@ -1,4 +1,6 @@
-﻿ai_gateway_policies:
+# Tooling requirement: This policy format uses kongctl declarative tags
+# and requires decK or kongctl tooling to apply, not plain kubectl apply.
+ai_gateway_policies:
   - ref: opentelemetry
     ai_gateway: !lookup {id: !env AI_GATEWAY_ID}
     display_name: AI Gateway OpenTelemetry Metrics
