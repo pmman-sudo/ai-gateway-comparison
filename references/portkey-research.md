@@ -1,4 +1,4 @@
-﻿
+
 
 # Portkey AI Gateway Research
 
@@ -253,6 +253,7 @@ These are preliminary assessments, not final recommendations. They should be com
 
 
 ## 6. Sources
+The following sources were consulted on 2026-12-05. Features, pricing and licensing should be rechecked against the current documentation and selected deployment plan.
 
 
 
